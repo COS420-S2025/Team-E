@@ -19,7 +19,7 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
-      - uses: action/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: ./build
       - uses: actions/deploy-pages@v4
