@@ -20,7 +20,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: ./Code
+        working-directory: Code/spec_effect/
 
     steps:
       - uses: actions/checkout@v5
