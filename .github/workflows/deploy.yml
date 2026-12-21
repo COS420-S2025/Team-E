@@ -3,6 +3,7 @@ name: Deploy Create React App to Github Pages
 on:
   push:
     branches: [Live_page_for_resume]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,14 +13,32 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    defaults:
+      run:
+        working-directory: ./Code
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
+
+      - uses: actions/configure-pages@v5
+
       - run: npm install
+
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
+
+      - uses: actions/upload-pages-artifact@v4
         with:
-          path: ./build
-      - uses: actions/deploy-pages@v4
+          path: ./Code/build
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
