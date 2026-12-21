@@ -34,6 +34,8 @@ jobs:
       - run: npm install
 
       - run: npm run build
+        env:
+          REACT_APP_USE_REAL_DATABASE: "true"
 
       - uses: actions/upload-pages-artifact@v4
         with:
